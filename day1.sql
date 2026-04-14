@@ -39,6 +39,8 @@ select count(reaction)
     from facebook_reactions
     where reaction = 'heart';
 
+-- returns 2
+--###################
 -- actual solution:
 
 select p.*
@@ -49,4 +51,14 @@ select p.*
 
 -- The post need to be distinct so it avoid duplication.
 
+-- Better approach
 
+select *
+    from facebook_posts p
+    where exists (
+        select 1
+        from facebook_reactions r
+        where p.post_id = r.post_id
+        and r.reaction = 'heart'
+);
+    
